@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "YT Curator",
+  "version": "1.0.0",
+  "description": "Search YouTube as plain text and add videos to your own Orion library. No thumbnails, no feed, no playback.",
+  "permissions": ["sidePanel", "storage"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "YT Curator" },
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Y" },
+      "description": "Open YT Curator"
+    }
+  }
+}

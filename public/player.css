@@ -1,0 +1,219 @@
+/* Glass player skin (see player.js). Only the dock, the menus and a hole in the middle (YouTube's own
+   centre button) take clicks; the rest of the picture and the iframe's branding links never do. */
+.video-js.np-on .vjs-control-bar, .video-js.np-on .vjs-big-play-button { display: none !important; }
+.video-js.np-on.np-idle.vjs-playing { cursor: none; }  /* keep the pointer while paused */
+
+.np {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none; color: #fff;
+  font-family: var(--font); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+:where(.np) button { all: unset; box-sizing: border-box; cursor: pointer; }  /* :where keeps this reset weaker than the classes below */
+.np button:focus-visible, .np input:focus-visible { outline: 2px solid var(--accent-hot); outline-offset: 2px; }
+.np-i { width: 24px; height: 24px; display: block; }
+.np { touch-action: manipulation; }
+/* icons are centred by absolute positioning: iOS Safari ignores display:grid / place-items on <button> */
+.np-b .np-i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* bottom shade so the dock reads on bright pictures */
+.np-scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+  background: linear-gradient(0deg, rgba(10, 6, 22, .72), rgba(10, 6, 22, .28) 50%, transparent);
+  transition: opacity .35s;
+}
+.np.idle .np-scrim { opacity: 0; }
+
+/* ── shield: blocks the iframe everywhere except a hole in the middle, where YouTube's own centre
+   button lives. (clip-path also clips hit-testing, so clicks in the hole fall through to the iframe.) ── */
+.np { --hole: 150px; }
+.video-js.np-on iframe { pointer-events: auto !important; }
+.np-shield {
+  position: absolute; inset: 0; pointer-events: auto;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    calc(50% - var(--hole) / 2) calc(50% - var(--hole) / 2), calc(50% - var(--hole) / 2) calc(50% + var(--hole) / 2),
+    calc(50% + var(--hole) / 2) calc(50% + var(--hole) / 2), calc(50% + var(--hole) / 2) calc(50% - var(--hole) / 2),
+    calc(50% - var(--hole) / 2) calc(50% - var(--hole) / 2));
+}
+
+/* ── dock ── */
+.np-dock {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 8px 14px 6px; border-radius: 24px; pointer-events: auto;
+  background: rgba(20, 14, 40, .6); border: 1px solid rgba(255, 255, 255, .13);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.np.idle .np-dock { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+.np-seek { position: relative; height: 24px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+.np-track { position: relative; width: 100%; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .2); transition: height .15s; }
+.np-seek:hover .np-track, .np.drag .np-track { height: 8px; }
+.np-buf, .np-hov, .np-played { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; width: 0; }
+.np-buf { background: rgba(255, 255, 255, .24); }
+.np-hov { background: rgba(255, 255, 255, .22); }
+.np-played { background: linear-gradient(90deg, #7c3aed, #c084fc 72%, #f0c6ff); }
+.np-thumb {
+  position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 5px rgba(168, 85, 247, .38), 0 2px 8px rgba(0, 0, 0, .5); transition: transform .15s;
+}
+.np-seek:hover .np-thumb, .np.drag .np-thumb { transform: scale(1.25); }
+
+.np-prev { position: absolute; bottom: 100%; margin-bottom: 8px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; }
+.np-prev.on { display: flex; }
+.np-prev-frame { display: none; background: #000 no-repeat; border-radius: 10px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 10px 28px rgba(0, 0, 0, .6); }
+.np-prev-time { font: 700 13px/1 var(--font); font-variant-numeric: tabular-nums; background: rgba(10, 6, 22, .82); padding: 4px 8px; border-radius: 7px; }
+
+.np-row { display: flex; align-items: center; gap: 2px; }
+.np-spacer { flex: 1; }
+.np-b { position: relative; display: block; flex: none; width: 42px; height: 42px; border-radius: 50%; color: #fff; transition: background .15s, transform .15s; }
+@media (hover: hover) { .np-b:hover { background: rgba(255, 255, 255, .15); } }
+.np-b:active { transform: scale(.92); }
+.np-skip .np-i { width: 27px; height: 27px; }
+.np-play { width: 44px; height: 44px; margin-right: 4px; background: #fff; color: #1a1030; }
+@media (hover: hover) { .np-play:hover { background: #f1e3ff; transform: scale(1.06); } }
+.np-play .np-i { width: 24px; height: 24px; }
+.np-cc.on { color: var(--accent-hot); }
+.np-cc.on::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent-hot); }
+.np-cc.dim { opacity: .4; }
+.np-time { font: 600 14px/1 var(--font); font-variant-numeric: tabular-nums; padding: 0 12px; white-space: nowrap; }
+.np-time b { color: rgba(255, 255, 255, .58); font-weight: 600; }
+.np-chip {
+  display: block; flex: none; height: 32px; min-width: 50px; padding: 0 12px; margin: 0 4px; border-radius: 99px; text-align: center;
+  font: 700 14px/32px var(--font); background: rgba(255, 255, 255, .12); transition: background .15s;
+}
+.np .np-chip { font: 700 14px/32px var(--font); }  /* Video.js' `.video-js button` rules would otherwise win the line-height */
+@media (hover: hover) { .np-chip:hover { background: rgba(255, 255, 255, .22); } }
+
+/* volume: slider unfolds on hover */
+.np-volw { display: flex; align-items: center; }
+.np-vol {
+  -webkit-appearance: none; appearance: none; width: 0; height: 5px; margin: 0; padding: 0; border-radius: 99px; opacity: 0; cursor: pointer;
+  background: linear-gradient(90deg, #c084fc var(--v, 100%), rgba(255, 255, 255, .25) var(--v, 100%));
+  transition: width .2s, opacity .2s, margin .2s;
+}
+.np-volw:hover .np-vol, .np-volw:focus-within .np-vol { width: 84px; opacity: 1; margin: 0 10px 0 4px; }
+.np-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 0; }
+.np-vol::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 0; }
+
+/* menus */
+.np-menu {
+  position: absolute; right: 30px; bottom: 112px; min-width: 230px; max-width: calc(100% - 40px); max-height: calc(100% - 140px); overflow-y: auto;
+  padding: 6px; border-radius: 18px; background: rgba(14, 10, 28, .94); border: 1px solid rgba(255, 255, 255, .13);
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 22px 60px rgba(0, 0, 0, .6);
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .18s, transform .2s;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent;
+}
+.np-menu.on { opacity: 1; transform: none; pointer-events: auto; }
+.np-mi { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px 14px; border-radius: 11px; font: 500 15px/1.2 var(--font); white-space: nowrap; cursor: pointer; }
+.np-mi:focus-visible { background: rgba(255, 255, 255, .1); outline: none; }
+@media (hover: hover) { .np-mi:hover { background: rgba(255, 255, 255, .1); } }
+.np-mi.head { cursor: default; font-weight: 800; color: rgba(255, 255, 255, .55); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 8px; }
+.np-mi.head, .np-mi.head:hover { background: none; }
+.np-mi.dim { color: rgba(255, 255, 255, .5); cursor: default; }
+.np-mi.dim, .np-mi.dim:hover { background: none; }
+.np-mi.on { color: var(--accent-hot); font-weight: 700; }
+.np-mv { color: rgba(255, 255, 255, .55); }
+
+/* subtitles ride above the dock, and drop down when it hides */
+/* Doubled .np-on so these beat Video.js' own `.vjs-user-inactive.vjs-playing .yt-subs` rule, whose timing differs from
+   the dock's. Order of movement, so lines never overlap the dock: showing = subtitles rise first, then the dock
+   fades in; hiding = the dock fades out first, then the subtitles drop. */
+.video-js.np-on.np-on .yt-subs { bottom: 118px; z-index: 5; transition: bottom .2s ease 0s; }  /* z-index: above the dock's shade, so lines are not dimmed */
+.video-js.np-on.np-on.np-idle .yt-subs { bottom: 28px; transition: bottom .2s ease .24s; }
+.np-dock { transition: opacity .25s ease, transform .25s ease; }
+.np:not(.idle) .np-dock { transition-delay: .12s; }
+
+@media (max-width: 700px) {
+  .np-dock { left: 8px; right: 8px; bottom: 8px; padding: 6px 8px 4px; border-radius: 20px; }
+  .np { --hole: 120px; }
+  .np-b { width: 38px; height: 38px; }
+  .np-play { width: 40px; height: 40px; }
+  .np-time { padding: 0 6px; font-size: 13px; }
+  .np-menu { right: 14px; bottom: 100px; }
+  .video-js.np-on.np-on .yt-subs { bottom: 100px; }
+}
+@media (hover: none) and (pointer: coarse) { .np-volw { display: none; } }
+@media (prefers-reduced-motion: reduce) { .np *, .np { transition: none !important; } }
+
+/* ═══ Docked glass bar ═══
+   The control bar is no longer a floating pill: it is a full-width glass strip flush with the bottom edge,
+   and it fades away when idle while playing. --dock is its height. (--bar is a reserved band under the picture
+   for layouts that want one; 0 here, so the picture fills the player.) */
+.playerwrap.np-wrap { --bar: 0px; --dock: 84px; }
+.video-js.np-on { --crop: calc((100% - var(--bar)) * .25); }
+.video-js.np-on iframe {
+  height: calc(100% - var(--bar) + var(--crop) * 2) !important;
+}
+.video-js.np-on.hq iframe {
+  height: calc((100% - var(--bar) + var(--crop) * 2) / var(--S)) !important;
+  top: calc((100% - var(--bar)) / 2 - (100% - var(--bar) + var(--crop) * 2) / var(--S) / 2) !important;
+}
+.video-js.np-on .yt-cover { bottom: var(--bar); }
+.np .np-shield { bottom: var(--bar); }
+
+.np .np-dock {
+  left: 0; right: 0; bottom: 0; height: var(--dock); padding: 8px 20px 6px; border-radius: 0;
+  background: linear-gradient(180deg, rgba(34,30,82,.78), rgba(10,11,30,.94));
+  border: 0; border-top: 1px solid rgba(190,180,255,.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 -10px 30px rgba(20,10,70,.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+}
+/* hides when idle (playing and the pointer is still) */
+.np.idle .np-dock { opacity: 0; transform: translateY(100%); pointer-events: none; }
+.np .np-scrim { display: block; height: 40%; }
+
+/* seek line: violet, with a soft glow on the played part */
+.np .np-track { background: rgba(190,180,255,.18); }
+.np .np-played { background: linear-gradient(90deg, #7c4dff, #a78bfa 75%, #d8c9ff); box-shadow: 0 0 10px rgba(139,92,246,.6); }
+.np .np-thumb { background: #f3efff; box-shadow: 0 0 0 5px rgba(139,92,246,.4), 0 0 14px rgba(139,92,246,.7); }
+
+/* play button matches the primary buttons */
+.np .np-play { background: linear-gradient(135deg, #8b5cf6, #a855f7); color: #fff; box-shadow: 0 6px 18px rgba(139,92,246,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+@media (hover: hover) { .np .np-play:hover { background: linear-gradient(135deg, #9b72ff, #b66cff); } }
+.np .np-chip { background: rgba(190,180,255,.14); }
+.np .np-vol { background: linear-gradient(90deg, #a78bfa var(--v, 100%), rgba(190,180,255,.25) var(--v, 100%)); }
+.np-cc.on { color: #c4b5fd; }
+.np-cc.on::after { background: #c4b5fd; }
+.np-mi.on { color: #c4b5fd; }
+
+/* menus: same glass as the rest of the app, sitting just above the bar */
+.np .np-menu {
+  right: 16px; bottom: calc(var(--dock) + 10px); max-height: calc(100% - var(--dock) - 24px);
+  background: linear-gradient(160deg, rgba(40,36,90,.8), rgba(14,14,36,.9)); border-color: rgba(190,180,255,.2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 22px 60px rgba(0,0,0,.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+}
+
+/* subtitles ride above the bar and drop down when it hides */
+.video-js.np-on.np-on .yt-subs { bottom: calc(var(--dock) + 18px); transition: bottom .2s ease 0s; }
+.video-js.np-on.np-on.np-idle .yt-subs { bottom: 28px; transition: bottom .2s ease .24s; }
+
+@media (max-width: 700px) {
+  .playerwrap.np-wrap { --dock: 74px; }
+  .np .np-dock { padding: 6px 10px 4px; }
+  .np .np-menu { right: 10px; }
+}
+@media (max-width: 480px) {
+  .np .np-b { width: 34px; height: 34px; }
+  .np .np-play { width: 38px; height: 38px; margin-right: 2px; }
+  .np .np-time { padding: 0 4px; }
+  .np .np-chip { margin: 0 2px; min-width: 42px; padding: 0 8px; }
+}
+
+/* stacking: the control layer no longer forms one block at z-index 4 (which put everything in it, including the
+   seek preview, under the subtitles at 5). Its parts rank on their own: shade < subtitles < bar (+ seek preview) < menus. */
+.np { z-index: auto; }
+.np .np-scrim, .np .np-shield { z-index: 4; }
+.np .np-dock { z-index: 6; }
+.np .np-menu { z-index: 7; }
+
+/* ── neutral shade, bar and menus (windowed and fullscreen alike). Tinted light over the picture distorts its
+   colours, so these are plain dark glass with no violet wash or glow; the seek line and play button keep the accent. ── */
+.np .np-scrim { background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,.28) 50%, transparent); }
+.np .np-dock {
+  background: linear-gradient(180deg, rgba(28,28,32,.7), rgba(8,8,10,.92));
+  border-top-color: rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 -10px 30px rgba(0,0,0,.4);
+}
+.np .np-menu {
+  background: linear-gradient(160deg, rgba(36,36,40,.82), rgba(10,10,12,.92)); border-color: rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 22px 60px rgba(0,0,0,.6);
+}

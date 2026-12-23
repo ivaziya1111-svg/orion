@@ -1,0 +1,26 @@
+{
+  "name": "orion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-deploy.mjs && wrangler dev --port 8788",
+    "deploy": "node scripts/build-deploy.mjs && wrangler deploy",
+    "deploy:personal": "node scripts/build-deploy.mjs && wrangler deploy -c wrangler.personal.toml",
+    "test": "node test/stub-test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.160.0"
+  },
+  "description": "Orion: a quiet, self-hosted YouTube library and music player on Cloudflare Workers.",
+  "cloudflare": {
+    "bindings": {
+      "API_TOKEN": {
+        "description": "The password you'll type to open Orion (and in the Chrome extension). Use something long: anyone with it can use your library. Generate one with `openssl rand -hex 24`."
+      },
+      "YT_API_KEY": {
+        "description": "Your YouTube Data API v3 key, which gives you your own search quota (about 100 searches a day). Create one in [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com): enable **YouTube Data API v3**, then **Credentials > Create credentials > API key**."
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- No viewport-fit=cover: iOS then keeps the whole page (and the YouTube iframe) inside the notch safe area,
+       so the iframe is not handed a left inset it then applies a second time. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080a18">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Orion">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="robots" content="noindex">
+  <!-- The public repository "Create new account" deploys from (the Deploy to Cloudflare button), e.g. https://github.com/you/orion -->
+  <meta name="orion-template" content="https://github.com/aneeshhmon-create/orion">
+  <title>Orion</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
+  <link rel="icon" href="/favicon.ico?v=5" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=5">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+  <!-- Video.js core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/video.js@8/dist/video-js.min.css">
+  <link rel="stylesheet" href="/style.css?v=orion31">
+  <link rel="stylesheet" href="/player.css?v=glass7">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="#/" aria-label="Orion, home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="6.5" cy="23.5" r="3"/><circle class="hot" cx="16" cy="16" r="3.9"/><circle cx="25.5" cy="8.5" r="3"/></svg>
+      </a>
+      <nav class="tabs" id="tabs" aria-label="Sections">
+        <a href="#/" data-tab="queue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg><span>Home</span></a>
+        <a href="#/search" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Search</span></a>
+        <a href="#/music" data-tab="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Music</span></a>
+        <a href="#/playlists" data-tab="playlists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 11h11M4 16h6"/><path d="M16 14l5 3-5 3z" fill="currentColor" stroke="none"/></svg><span>Playlists</span></a>
+        <a href="#/stats" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg><span>Stats</span></a>
+      </nav>
+      <button class="lock" id="lock" type="button" aria-label="Lock">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Lock</span>
+      </button>
+    </aside>
+    <main id="app"></main>
+  </div>
+  <!-- Video.js -->
+  <script src="https://cdn.jsdelivr.net/npm/video.js@8/dist/video.min.js"></script>
+  <!-- YouTube tech: lets Video.js drive the official YouTube embed -->
+  <script src="https://cdn.jsdelivr.net/npm/videojs-youtube@3.0.1/dist/Youtube.min.js"></script>
+  <script src="/player.js?v=glass5"></script>
+  <script src="/setup.js?v=setup2"></script>
+  <script src="/app.js?v=orion31"></script>
+  <script src="/music.js?v=music2"></script>
+</body>
+</html>

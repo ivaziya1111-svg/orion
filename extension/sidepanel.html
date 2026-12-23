@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Curator</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <strong>YT Curator</strong>
+    <span id="caps" class="dim"></span>
+    <button id="gear" title="Settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <section id="settings" hidden>
+    <label>Server URL <input id="base" type="url" placeholder="https://orion.your-name.workers.dev"></label>
+    <label>Password <input id="token" type="password" autocomplete="off"></label>
+    <button id="save" class="primary">Save</button>
+  </section>
+
+  <form id="searchForm">
+    <input id="q" type="search" placeholder="What do you want to learn / watch?" autocomplete="off">
+    <button class="primary">Search</button>
+  </form>
+  <input id="tags" placeholder="tags for added videos (optional, comma separated)">
+
+  <p id="msg" class="msg"></p>
+  <ul id="results"></ul>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
